@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mental Health Self-Check Quiz</title>
+<style>
+body { font-family:"Poppins",sans-serif; background:linear-gradient(to bottom right,#ffe6f2,#fff0f7); margin:0; overflow-x:hidden;}
+.container { max-width:700px; background: rgba(255,255,255,0.9); margin:50px auto; padding:30px; border-radius:20px; box-shadow:0 6px 20px rgba(255,192,203,0.4);}
+h1 { color:#e75480; text-align:center; margin-bottom:30px;}
+.question { margin-bottom:25px; }
+label, select, button { display:block; width:100%; font-size:16px; margin-bottom:5px;}
+button { background:#e75480; color:#fff; border:none; padding:12px 0; border-radius:10px; cursor:pointer; font-size:17px; transition:0.3s; margin-top:15px; }
+button:hover { background:#ff8da1;}
+.lang-toggle{text-align:right;margin-bottom:15px;}
+.lang-toggle button{background:none;border:none;color:#e75480;font-size:14px;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="lang-toggle">
+  <button onclick="setLanguage('en')">🇬🇧 English</button> |
+  <button onclick="setLanguage('bn')">🇧🇩 বাংলা</button>
+</div>
+
+<h1 id="quizTitle">Mental Health Self-Check</h1>
+<form id="quizForm"></form>
+<button type="button" onclick="calculateScore()" id="submitBtn">Submit Quiz</button>
+</div>
+
+<script>
+const questions = {
+en:[
+"I feel cheerful and positive today:",
+"I feel anxious or stressed:",
+"I have trouble sleeping:",
+"I feel energetic and active:",
+"I feel sad or down:",
+"I enjoy my usual activities:",
+"I feel overwhelmed by responsibilities:",
+"I feel calm and relaxed:",
+"I have trouble concentrating:",
+"I feel confident in myself:",
+"I feel lonely or isolated:",
+"I feel motivated to achieve my goals:"
+],
+bn:[
+"আমি আজ আনন্দিত এবং ইতিবাচক অনুভব করছি:",
+"আমি উদ্বিগ্ন বা চাপ অনুভব করছি:",
+"আমার ঘুমের সমস্যা হচ্ছে:",
+"আমি শক্তিশালী এবং সক্রিয় অনুভব করছি:",
+"আমি দুঃখিত বা বিষণ্ণ অনুভব করছি:",
+"আমি আমার সাধারণ কার্যক্রম উপভোগ করি:",
+"আমি দায়িত্বে চাপ অনুভব করছি:",
+"আমি শান্ত এবং আরামদায়ক অনুভব করি:",
+"আমার মনোযোগ কেন্দ্রীভূত করতে সমস্যা হচ্ছে:",
+"আমি নিজেকে আত্মবিশ্বাসী মনে করি:",
+"আমি একাকী বা বিচ্ছিন্ন অনুভব করছি:",
+"আমি আমার লক্ষ্য অর্জনে উদ্দীপ্ত অনুভব করছি:"
+]
+};
+
+const options = { en:["Never","Sometimes","Often","Always"], bn:["কখনও না","কখনও কখনও","প্রায়শই","সর্বদা"] };
+
+function renderQuiz(lang){
+  const form = document.getElementById("quizForm");
+  form.innerHTML = "";
+  questions[lang].forEach((q,i)=>{
+    const div = document.createElement("div"); div.className="question";
+    const label = document.createElement("label"); label.innerText=q; label.htmlFor="q"+(i+1);
+    const select = document.createElement("select"); select.name="q"+(i+1);
+    options[lang].forEach((opt,j)=>{ const o=document.createElement("option"); o.value=j; o.text=opt; select.add(o); });
+    div.appendChild(label); div.appendChild(select); form.appendChild(div);
+  });
+  document.getElementById("quizTitle").innerText = lang==="en"?"Mental Health Self-Check":"মানসিক স্বাস্থ্য যাচাই";
+  document.getElementById("submitBtn").innerText = lang==="en"?"Submit Quiz":"কুইজ জমা দিন";
+}
+
+function setLanguage(lang){ localStorage.setItem("selectedLang", lang); renderQuiz(lang); }
+
+function calculateScore(){
+  const form=document.getElementById("quizForm");
+  let total=0;
+  for(let i=1;i<=12;i++){ total+=parseInt(form["q"+i].value); }
+  localStorage.setItem("quizScore", total);
+  window.location.href="result.html";
+}
+
+window.onload=()=>{ renderQuiz(localStorage.getItem("selectedLang")||"en"); }
+</script>
+</body>
+</html>

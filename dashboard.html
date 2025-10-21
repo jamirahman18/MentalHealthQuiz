@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Host Dashboard - Mental Health Self-Check</title>
+<style>
+body { font-family:"Poppins",sans-serif; background:#fff0f7; padding:20px; }
+.container { max-width:900px; margin:0 auto; background: rgba(255,255,255,0.95); padding:20px; border-radius:15px; box-shadow:0 4px 15px rgba(255,192,203,0.3);}
+h1 { color:#e75480; text-align:center; margin-bottom:20px;}
+table { width:100%; border-collapse: collapse; margin-top:20px;}
+th, td { border:1px solid #e75480; padding:8px; text-align:center;}
+th { background-color:#ffe6f2; }
+tr:nth-child(even){ background-color:#fff0f7; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🌸 All Collected Responses 🌸</h1>
+<table>
+<thead>
+<tr><th>#</th><th>Gender</th><th>Age</th><th>Profession</th><th>Hometown</th><th>Score</th><th>Status</th><th>Expert Question</th></tr>
+</thead>
+<tbody id="responsesBody"></tbody>
+</table>
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+if(urlParams.get('key')!=='host123'){ document.body.innerHTML="<h2 style='text-align:center;color:red;margin-top:50px;'>Access Denied</h2>"; throw "Access Denied"; }
+
+const storedResponses = JSON.parse(localStorage.getItem("allResponses") || "[]");
+const tbody = document.getElementById("responsesBody");
+storedResponses.forEach((res, idx)=>{
+  const tr = document.createElement("tr");
+  const status = res.score <= 8 ? "Low Stress" : res.score <= 20 ? "Moderate Stress" : "High Stress";
+  tr.innerHTML = `<td>${idx+1}</td><td>${res.gender}</td><td>${res.age}</td><td>${res.profession}</td><td>${res.hometown}</td><td>${res.score}</td><td>${status}</td><td>${res.expertQuestion || 'N/A'}</td>`;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>

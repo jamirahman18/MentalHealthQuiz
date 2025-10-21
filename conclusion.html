@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conclusion — Mental Health Self-Check</title>
+<style>
+body { font-family:"Poppins",sans-serif; background: linear-gradient(to bottom right,#fff0f7,#ffe6f2); color:#333; text-align:center; padding:50px; }
+.container { max-width:700px; margin:50px auto; background:rgba(255,255,255,0.9); padding:30px; border-radius:20px; box-shadow:0 6px 20px rgba(255,192,203,0.4);}
+h1 { color:#e75480; margin-bottom:10px; }
+p { font-size:18px; line-height:1.7; }
+.highlight { font-weight:600;color:#d6336c; }
+.lang-toggle { text-align:right; margin-bottom:10px; }
+.lang-toggle button { background:none;border:none;color:#e75480;font-size:14px;cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="lang-toggle">
+  <button onclick="setLanguage('en')">🇬🇧 English</button> |
+  <button onclick="setLanguage('bn')">🇧🇩 বাংলা</button>
+</div>
+
+<h1 id="title">🌸 Thank You for Reflecting 🌸</h1>
+<p id="line1">Taking time to understand your emotions is a sign of strength.</p>
+<p class="highlight" id="quote">Healing is not about never being sad again, but about living fully, even with your emotions.</p>
+<p id="userPrompt">Your reflection and curiosity bring growth — especially the question you left for our mental health expert:</p>
+<p><em id="userQ"></em></p>
+<p id="last">Keep nurturing your mind with rest, connection, and kindness — you deserve peace. 🌷</p>
+</div>
+
+<script>
+const finalTexts = {
+en:{title:"🌸 Thank You for Reflecting 🌸",line1:"Taking time to understand your emotions is a sign of strength.",quote:"Healing is not about never being sad again, but about living fully, even with your emotions.",userPrompt:"Your reflection and curiosity bring growth — especially the question you left for our mental health expert:",last:"Keep nurturing your mind with rest, connection, and kindness — you deserve peace. 🌷",noQ:"No question provided"},
+bn:{title:"🌸 আপনার প্রতিফলনের জন্য ধন্যবাদ 🌸",line1:"নিজের অনুভূতিগুলো বোঝার জন্য সময় নেওয়া শক্তির পরিচায়ক।",quote:"আর কখনো দুঃখিত না হওয়া নয়, বরং অনুভূতি নিয়ে পূর্ণভাবে বাঁচার নামই হলো আরোগ্য।",userPrompt:"আপনার প্রতিফলন এবং কৌতূহল বৃদ্ধি আনে — বিশেষত সেই প্রশ্ন যা আপনি আমাদের মানসিক স্বাস্থ্য বিশেষজ্ঞের জন্য রেখেছেন:",last:"বিশ্রাম, ভালোবাসা ও যত্নের মাধ্যমে নিজের মনকে পোষণ করুন — আপনি শান্তির যোগ্য। 🌷",noQ:"কোন প্রশ্ন প্রদান করা হয়নি"}
+};
+
+function setLanguage(lang){
+  localStorage.setItem("selectedLang",lang);
+  const t=finalTexts[lang];
+  document.getElementById("title").innerText=t.title;
+  document.getElementById("line1").innerText=t.line1;
+  document.getElementById("quote").innerText=t.quote;
+  document.getElementById("userPrompt").innerText=t.userPrompt;
+  document.getElementById("last").innerText=t.last;
+
+  const q = localStorage.getItem("allResponses");
+  if(q){
+    const responses = JSON.parse(q);
+    const lastQ = responses[responses.length-1].expertQuestion;
+    document.getElementById("userQ").innerText = lastQ || t.noQ;
+  } else {
+    document.getElementById("userQ").innerText = t.noQ;
+  }
+
+  const score = localStorage.getItem("quizScore");
+  if(score!==null){
+    const scoreP = document.createElement("p");
+    scoreP.innerHTML = lang==="en"?`Your total score: <strong>${score}</strong>`:`আপনার মোট স্কোর: <strong>${score}</strong>`;
+    scoreP.style.marginTop = "15px";
+    document.querySelector(".container").appendChild(scoreP);
+  }
+}
+
+window.onload=()=>{ setLanguage(localStorage.getItem("selectedLang")||"en"); }
+</script>
+</body>
+</html>

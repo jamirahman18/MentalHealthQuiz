@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Result - Mental Health Self-Check</title>
+<style>
+body { font-family:"Poppins",sans-serif; background: linear-gradient(to bottom right,#ffe6f2,#fff0f7); margin:0; padding:0; }
+.container { max-width:650px; background: rgba(255,255,255,0.95); margin:70px auto; padding:30px; border-radius:20px; text-align:center; box-shadow:0 6px 20px rgba(255,192,203,0.4);}
+h1{ color:#e75480; font-size:28px; margin-bottom:20px; }
+p{ font-size:18px; margin-bottom:20px;}
+textarea{ width:100%; padding:12px; border-radius:10px; border:1px solid #ffd1dc; font-size:16px; resize:vertical; min-height:80px; margin-bottom:20px; }
+button{ background:#e75480; color:white; border:none; padding:12px 24px; border-radius:10px; cursor:pointer; font-size:17px; transition:0.3s; }
+button:hover{ background:#ff8da1; }
+.lang-toggle{text-align:right;margin-bottom:10px;}
+.lang-toggle button{ background:none; border:none; color:#e75480; font-size:14px; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="lang-toggle">
+  <button onclick="setLanguage('en')">🇬🇧 English</button> |
+  <button onclick="setLanguage('bn')">🇧🇩 বাংলা</button>
+</div>
+
+<h1 id="resultTitle">Your Mental Health Reflection</h1>
+<p id="scoreText"></p>
+<p id="labelText"></p>
+
+<label id="expertLabel">If you could ask any question from a mental health expert, what would you ask?</label>
+<textarea id="userQuestion" placeholder="Type your question here..."></textarea>
+
+<br>
+<button onclick="submitResults()" id="nextBtn">Next</button>
+</div>
+
+<script>
+const score = parseInt(localStorage.getItem("quizScore")) || 0;
+document.getElementById("scoreText").innerText=`Your score: ${score}`;
+let label=""; 
+if(score<=8) label="Low Stress"; 
+else if(score<=20) label="Moderate Stress"; 
+else label="High Stress";
+document.getElementById("labelText").innerText=`Current status: ${label}`;
+
+function setLanguage(lang){
+  localStorage.setItem("selectedLang",lang);
+  const texts={en:{title:"Your Mental Health Reflection",expert:"If you could ask any question from a mental health expert, what would you ask?",next:"Next"}, bn:{title:"আপনার মানসিক স্বাস্থ্যের প্রতিফলন",expert:"আপনি মানসিক স্বাস্থ্য বিশেষজ্ঞের কাছে কোন প্রশ্ন করতে চাইবেন?",next:"পরবর্তী"}};
+  const t=texts[lang];
+  document.getElementById("resultTitle").innerText=t.title;
+  document.getElementById("expertLabel").innerText=t.expert;
+  document.getElementById("nextBtn").innerText=t.next;
+}
+
+function submitResults(){
+  const info = JSON.parse(localStorage.getItem("userInfo")) || {};
+  const question = document.getElementById("userQuestion").value;
+
+  // Save all responses for host
+  let allResponses = JSON.parse(localStorage.getItem("allResponses") || "[]");
+  allResponses.push({
+    gender: info.gender,
+    age: info.age,
+    profession: info.profession,
+    hometown: info.hometown,
+    score: score,
+    expertQuestion: question
+  });
+  localStorage.setItem("allResponses", JSON.stringify(allResponses));
+
+  window.location.href="conclusion.html";
+}
+
+window.onload=()=>{ setLanguage(localStorage.getItem("selectedLang")||"en"); }
+</script>
+</body>
+</html>

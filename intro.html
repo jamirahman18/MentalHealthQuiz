@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction — Mental Health Self-Check</title>
+<style>
+body { font-family:"Poppins",sans-serif; background: linear-gradient(to bottom right,#fff0f7,#ffe6f2); color:#333; text-align:center; margin:0; padding:40px; overflow-x:hidden; }
+.container { max-width:700px; background: rgba(255,255,255,0.9); margin:70px auto; padding:30px; border-radius:20px; box-shadow:0 6px 20px rgba(255,192,203,0.4);}
+h1 { color:#e75480; margin-bottom:25px;}
+label { display:block; margin:15px 0 5px; font-weight:500;}
+select { width:100%; padding:10px; border-radius:10px; border:1px solid #ffd1dc; font-size:16px;}
+button { background:#e75480; color:white; border:none; padding:10px 22px; border-radius:10px; cursor:pointer; margin-top:20px; transition:0.3s;}
+button:hover { background:#ff8da1;}
+.lang-toggle { text-align:right; margin-bottom:10px;}
+.lang-toggle button { background:none; border:none; color:#e75480; font-size:14px; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="lang-toggle">
+  <button onclick="setLanguage('en')">🇬🇧 English</button> |
+  <button onclick="setLanguage('bn')">🇧🇩 বাংলা</button>
+</div>
+
+<h1 id="title">Welcome to the Mental Health Self-Check 🌸</h1>
+
+<form id="introForm">
+  <label id="genderLabel">Gender:</label>
+  <select id="gender"></select>
+
+  <label id="ageLabel">Age Range:</label>
+  <select id="age"></select>
+
+  <label id="professionLabel">Profession:</label>
+  <select id="profession"></select>
+
+  <label id="hometownLabel">How would you describe your hometown?</label>
+  <select id="hometown"></select>
+
+  <button type="button" onclick="goToQuiz()" id="nextBtn">Next</button>
+</form>
+</div>
+
+<script>
+const texts = {
+  en: {
+    title:"Welcome to the Mental Health Self-Check 🌸",
+    genders:["Male","Female","Non-binary","Prefer not to say","Other"],
+    ages:["Under 18","18–24","25–34","35–44","45–54","55–64","65+"],
+    professions:["Student","Teacher","Healthcare Professional","Engineer","Self-employed/Freelancer","Office Worker","Household/Caregiver","Unemployed","Other"],
+    hometowns:["Urban area","Suburban area","Rural area","Coastal/River area"],
+    next:"Next"
+  },
+  bn: {
+    title:"🌸 মানসিক স্বাস্থ্য যাচাইয়ে স্বাগতম 🌸",
+    genders:["পুরুষ","নারী","নন-বাইনারি","বলতে অনিচ্ছুক","অন্যান্য"],
+    ages:["১৮ বছরের নিচে","১৮–২৪","২৫–৩৪","৩৫–৪৪","৪৫–৫৪","৫৫–৬৪","৬৫+"],
+    professions:["শিক্ষার্থী","শিক্ষক","স্বাস্থ্যকর্মী","ইঞ্জিনিয়ার","স্বনির্ভর/ফ্রিল্যান্সার","অফিস কর্মী","গৃহিণী/যত্ন প্রদানকারী","বেকার","অন্যান্য"],
+    hometowns:["শহর এলাকা","উপনগর এলাকা","গ্রামীণ এলাকা","উপকূলীয়/নদী অঞ্চল"],
+    next:"পরবর্তী"
+  }
+};
+
+function setLanguage(lang){
+  localStorage.setItem("selectedLang", lang);
+  const t = texts[lang];
+  document.getElementById("title").innerText = t.title;
+  ["gender","age","profession","hometown"].forEach(id=>{
+    const sel = document.getElementById(id);
+    sel.innerHTML = "";
+    t[id+"s"].forEach(opt=>{ const o=document.createElement("option"); o.text = opt; sel.add(o); });
+  });
+  document.getElementById("nextBtn").innerText = t.next;
+}
+
+function goToQuiz(){
+  localStorage.setItem("userInfo", JSON.stringify({
+    gender: document.getElementById("gender").value,
+    age: document.getElementById("age").value,
+    profession: document.getElementById("profession").value,
+    hometown: document.getElementById("hometown").value
+  }));
+  window.location.href="quiz.html";
+}
+
+window.onload = () => { setLanguage(localStorage.getItem("selectedLang") || "en"); }
+</script>
+</body>
+</html>
